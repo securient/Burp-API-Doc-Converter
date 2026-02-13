@@ -1,0 +1,41 @@
+plugins {
+    id 'java'
+    id 'com.github.johnrengelman.shadow' version '8.1.1'
+}
+
+group = 'com.apidocconverter'
+version = '1.0.0'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    compileOnly 'net.portswigger.burp.extensions:montoya-api:2025.12'
+    implementation 'com.google.code.gson:gson:2.11.0'
+}
+
+shadowJar {
+    archiveBaseName.set('api-doc-converter')
+    archiveClassifier.set('')
+    archiveVersion.set(project.version.toString())
+
+    // Relocate Gson to avoid conflicts with Burp's bundled version
+    relocate 'com.google.gson', 'com.apidocconverter.shaded.gson'
+}
+
+jar {
+    manifest {
+        attributes(
+            'Implementation-Title': 'API Doc Converter',
+            'Implementation-Version': project.version
+        )
+    }
+}
+
+tasks.build.dependsOn shadowJar
