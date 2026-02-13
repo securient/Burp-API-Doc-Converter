@@ -9,13 +9,24 @@ import com.apidocconverter.model.*;
 
 import java.net.URI;
 import java.util.*;
-import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.*;
+import java.util.concurrent.atomic.AtomicInteger;
 
 /**
  * Orchestrates traffic recording: receives HTTP request/response pairs,
  * runs them through analysis, and stores the resulting EndpointData.
+ *
+ * All heavy analysis runs on a background thread pool, never on Burp's
+ * HTTP processing thread. A bounded queue prevents unbounded memory growth
+ * if traffic arrives faster than we can process it.
  */
 public class TrafficRecorder {
+
+    /** Maximum request/response body size to process (512 KB). Larger bodies are skipped. */
+    private static final int MAX_BODY_SIZE = 512 * 1024;
+
+    /** Maximum items queued for processing. Beyond this, new items are silently dropped. */
+    private static final int MAX_QUEUE_SIZE = 500;
 
     private final MontoyaApi api;
     private final StaticAssetFilter staticAssetFilter;
@@ -26,7 +37,7 @@ public class TrafficRecorder {
     private final ContentTypeAnalyzer contentTypeAnalyzer;
     private final GraphQLAnalyzer graphQLAnalyzer;
 
-    // Active endpoint data, keyed by "METHOD /path/template"
+    // Active endpoint data, keyed by "host|METHOD /path/template"
     private final ConcurrentHashMap<String, EndpointData> endpoints;
 
     // Hosts we have seen in-scope traffic for during this recording session
@@ -34,6 +45,14 @@ public class TrafficRecorder {
 
     // All observed base URLs
     private final Set<String> observedBaseUrls;
+
+    // Background processing
+    private final ExecutorService workerPool;
+    private final AtomicInteger queueSize = new AtomicInteger(0);
+    private final AtomicInteger droppedCount = new AtomicInteger(0);
+
+    // Data version counter -- incremented on every change, used by UI to avoid redundant refreshes
+    private final AtomicInteger dataVersion = new AtomicInteger(0);
 
     private volatile RecordingState state;
     private RecordingStateListener stateListener;
@@ -56,6 +75,19 @@ public class TrafficRecorder {
         this.activeHosts = Collections.synchronizedSet(new LinkedHashSet<>());
         this.observedBaseUrls = Collections.synchronizedSet(new LinkedHashSet<>());
         this.state = RecordingState.STOPPED;
+
+        // Single worker thread -- serializes analysis work, prevents contention
+        this.workerPool = new ThreadPoolExecutor(
+                1, 1, 60L, TimeUnit.SECONDS,
+                new LinkedBlockingQueue<>(MAX_QUEUE_SIZE),
+                r -> {
+                    Thread t = new Thread(r, "APIDocConverter-Worker");
+                    t.setDaemon(true);
+                    t.setPriority(Thread.MIN_PRIORITY);
+                    return t;
+                },
+                new ThreadPoolExecutor.DiscardPolicy() // Silently drop if queue is full
+        );
     }
 
     public void setStateListener(RecordingStateListener listener) {
@@ -75,6 +107,7 @@ public class TrafficRecorder {
     public void startRecording() {
         state = RecordingState.RECORDING;
         lastPauseReason = null;
+        droppedCount.set(0);
         notifyStateChange("Recording started");
     }
 
@@ -87,6 +120,7 @@ public class TrafficRecorder {
     public void resumeRecording() {
         state = RecordingState.RECORDING;
         lastPauseReason = null;
+        droppedCount.set(0);
         notifyStateChange("Recording resumed");
     }
 
@@ -100,10 +134,18 @@ public class TrafficRecorder {
         endpoints.clear();
         activeHosts.clear();
         observedBaseUrls.clear();
+        dataVersion.incrementAndGet();
     }
 
     public String getLastPauseReason() {
         return lastPauseReason;
+    }
+
+    /**
+     * Shuts down the background worker pool. Call on extension unload.
+     */
+    public void shutdown() {
+        workerPool.shutdownNow();
     }
 
     private void notifyStateChange(String message) {
@@ -114,10 +156,6 @@ public class TrafficRecorder {
 
     // --- Scope Change Handling ---
 
-    /**
-     * Called by ScopeChangeMonitor when scope changes.
-     * Re-checks all tracked hosts and pauses if any are now out of scope.
-     */
     public void onScopeChanged() {
         if (state != RecordingState.RECORDING) {
             return;
@@ -125,13 +163,9 @@ public class TrafficRecorder {
 
         List<String> removedHosts = new ArrayList<>();
         synchronized (activeHosts) {
-            Iterator<String> it = activeHosts.iterator();
-            while (it.hasNext()) {
-                String host = it.next();
-                // Build a probe URL to check scope
+            for (String host : activeHosts) {
                 String probeUrl = "https://" + host + "/";
                 if (!api.scope().isInScope(probeUrl)) {
-                    // Also check http
                     String httpProbe = "http://" + host + "/";
                     if (!api.scope().isInScope(httpProbe)) {
                         removedHosts.add(host);
@@ -147,48 +181,84 @@ public class TrafficRecorder {
         }
     }
 
-    // --- Traffic Recording ---
+    // --- Async Traffic Recording ---
 
     /**
-     * Main entry point: processes an HTTP request/response pair.
+     * Called from the HTTP handler (on Burp's thread). Enqueues the work
+     * for background processing. Returns immediately.
+     *
+     * @param request      The HTTP request (metadata accessed here is safe)
+     * @param response     The HTTP response (metadata accessed here is safe)
+     * @param requestBody  Pre-extracted request body string
+     * @param responseBody Pre-extracted response body string
      */
-    public void record(HttpRequest request, HttpResponse response) {
+    public void enqueueRecord(HttpRequest request, HttpResponse response,
+                               String requestBody, String responseBody) {
+        // Quick pre-checks on Burp's thread (very fast, no parsing)
+        String path = request.path();
+        String pathOnly = path;
+        int queryIdx = path.indexOf('?');
+        if (queryIdx >= 0) {
+            pathOnly = path.substring(0, queryIdx);
+        }
+
+        String responseContentType = getHeaderValue(response.headers(), "Content-Type");
+        if (staticAssetFilter.shouldFilter(pathOnly, responseContentType)) {
+            return;
+        }
+
+        // Body size guard
+        if (requestBody != null && requestBody.length() > MAX_BODY_SIZE) {
+            requestBody = null; // Skip body analysis, still record the endpoint
+        }
+        if (responseBody != null && responseBody.length() > MAX_BODY_SIZE) {
+            responseBody = null;
+        }
+
+        // Capture everything we need from the Burp objects NOW
+        final String url = request.url();
+        final String method = request.method().toUpperCase();
+        final String fullPath = path;
+        final String cleanPath = pathOnly;
+        final String reqContentType = getHeaderValue(request.headers(), "Content-Type");
+        final String respContentType = responseContentType;
+        final int statusCode = response.statusCode();
+        final List<HttpHeader> reqHeaders = request.headers();
+        final String finalRequestBody = requestBody;
+        final String finalResponseBody = responseBody;
+
+        // Submit to background pool
         try {
-            String url = request.url();
-            String path = request.path();
-            String method = request.method().toUpperCase();
+            workerPool.submit(() -> {
+                processRecord(url, method, fullPath, cleanPath, reqHeaders,
+                        reqContentType, respContentType, statusCode,
+                        finalRequestBody, finalResponseBody);
+            });
+        } catch (RejectedExecutionException e) {
+            droppedCount.incrementAndGet();
+        }
+    }
 
-            // Strip query string from path for matching
-            String pathOnly = path;
-            int queryIdx = path.indexOf('?');
-            if (queryIdx >= 0) {
-                pathOnly = path.substring(0, queryIdx);
-            }
-
-            // Get response content type for filtering
-            String responseContentType = getHeaderValue(response.headers(), "Content-Type");
-
-            // Filter static assets
-            if (staticAssetFilter.shouldFilter(pathOnly, responseContentType)) {
-                return;
-            }
-
-            // Track the host
+    /**
+     * Runs on the background worker thread. Does all the heavy analysis.
+     */
+    private void processRecord(String url, String method, String fullPath, String pathOnly,
+                                List<HttpHeader> reqHeaders,
+                                String requestContentType, String responseContentType,
+                                int statusCode, String requestBody, String responseBody) {
+        try {
             String host = extractHost(url);
             if (host != null) {
                 activeHosts.add(host);
             }
 
-            // Extract base URL
             String baseUrl = extractBaseUrl(url);
             if (baseUrl != null) {
                 observedBaseUrls.add(baseUrl);
             }
 
-            // Parameterize the path
             String pathTemplate = pathParameterizer.parameterize(pathOnly);
 
-            // Get or create endpoint data (keyed by host|METHOD /path)
             String endpointKey = (host != null ? host : "") + "|" + method + " " + pathTemplate;
             EndpointData endpoint = endpoints.computeIfAbsent(endpointKey,
                     k -> new EndpointData(method, pathTemplate, host));
@@ -200,37 +270,33 @@ public class TrafficRecorder {
             }
 
             // Content types
-            String requestContentType = getHeaderValue(request.headers(), "Content-Type");
             String cleanRequestCt = contentTypeAnalyzer.extractMimeType(requestContentType);
             String cleanResponseCt = contentTypeAnalyzer.extractMimeType(responseContentType);
             endpoint.addRequestContentType(cleanRequestCt);
             endpoint.addResponseContentType(cleanResponseCt);
 
-            // Auth detection
-            AuthInfo requestAuth = authDetector.detect(request);
+            // Auth detection (lightweight -- just header scanning)
+            AuthInfo requestAuth = authDetector.detectFromHeaders(reqHeaders, fullPath);
             endpoint.getAuthInfo().merge(requestAuth);
 
             // Query parameters
-            processQueryParameters(path, endpoint);
+            processQueryParameters(fullPath, endpoint);
 
-            // Path parameters (from the template)
+            // Path parameters
             processPathParameters(pathTemplate, pathOnly, endpoint);
 
-            // Request body (for state-changing operations or any request with a body)
-            String requestBody = request.bodyToString();
+            // Request body (only if within size limit)
             if (requestBody != null && !requestBody.isEmpty()) {
                 processRequestBody(requestBody, cleanRequestCt, endpoint);
             }
 
-            // Check for GraphQL
-            if (graphQLAnalyzer.isGraphQLRequest(pathOnly, requestBody, cleanRequestCt)) {
+            // GraphQL detection
+            if (requestBody != null && graphQLAnalyzer.isGraphQLRequest(pathOnly, requestBody, cleanRequestCt)) {
                 endpoint.setGraphQL(true);
-                graphQLAnalyzer.processGraphQLRequest(requestBody, response.bodyToString(), endpoint);
+                graphQLAnalyzer.processGraphQLRequest(requestBody, responseBody, endpoint);
             }
 
-            // Response schema
-            int statusCode = response.statusCode();
-            String responseBody = response.bodyToString();
+            // Response schema (only if within size limit and JSON)
             if (responseBody != null && !responseBody.isEmpty()
                     && contentTypeAnalyzer.isJsonContentType(cleanResponseCt)) {
                 SchemaNode responseSchema = schemaInferrer.infer(responseBody);
@@ -244,11 +310,10 @@ public class TrafficRecorder {
                 }
             }
 
-            // Re-parameterize: check if we should collapse more paths
-            pathParameterizer.maybeCollapse(endpoint, endpoints);
+            dataVersion.incrementAndGet();
 
         } catch (Exception e) {
-            api.logging().logToError("[API Doc Converter] Error recording traffic: " + e.getMessage());
+            api.logging().logToError("[API Doc Converter] Error processing record: " + e.getMessage());
         }
     }
 
@@ -259,7 +324,6 @@ public class TrafficRecorder {
         if (queryIdx < 0) return;
 
         String queryString = fullPath.substring(queryIdx + 1);
-        // Strip fragment
         int fragIdx = queryString.indexOf('#');
         if (fragIdx >= 0) {
             queryString = queryString.substring(0, fragIdx);
@@ -273,11 +337,9 @@ public class TrafficRecorder {
 
             if (name.isEmpty()) continue;
 
-            // Skip common auth query params (handled by AuthDetector)
             ParameterData existing = endpoint.getQueryParameters().get(name);
             if (existing != null) {
                 existing.incrementObservationCount();
-                // Update schema with this new value
                 SchemaNode valueSchema = schemaInferrer.inferFromValue(value);
                 existing.setSchema(schemaMerger.merge(existing.getSchema(), valueSchema));
                 if (existing.getExample() == null) {
@@ -328,7 +390,6 @@ public class TrafficRecorder {
         } else if (contentTypeAnalyzer.isFormUrlEncoded(contentType)) {
             bodySchema = schemaInferrer.inferFromFormData(body);
         } else if (contentTypeAnalyzer.isMultipartFormData(contentType)) {
-            // For multipart, we create a basic schema noting it's multipart
             bodySchema = new SchemaNode("object");
             bodySchema.setFormat("multipart");
         }
@@ -403,9 +464,6 @@ public class TrafficRecorder {
         return new ArrayList<>(endpoints.values());
     }
 
-    /**
-     * Returns endpoints filtered by host. If host is null or empty, returns all.
-     */
     public List<EndpointData> getEndpointListForHost(String host) {
         if (host == null || host.isEmpty()) {
             return getEndpointList();
@@ -419,9 +477,6 @@ public class TrafficRecorder {
         return filtered;
     }
 
-    /**
-     * Returns base URLs filtered by host. If host is null or empty, returns all.
-     */
     public Set<String> getBaseUrlsForHost(String host) {
         if (host == null || host.isEmpty()) {
             return getObservedBaseUrls();
@@ -443,9 +498,6 @@ public class TrafficRecorder {
         return Collections.unmodifiableSet(activeHosts);
     }
 
-    /**
-     * Returns a sorted list of active hosts for UI dropdowns.
-     */
     public List<String> getActiveHostsSorted() {
         List<String> sorted = new ArrayList<>(activeHosts);
         Collections.sort(sorted);
@@ -458,5 +510,13 @@ public class TrafficRecorder {
 
     public PathParameterizer getPathParameterizer() {
         return pathParameterizer;
+    }
+
+    public int getDataVersion() {
+        return dataVersion.get();
+    }
+
+    public int getDroppedCount() {
+        return droppedCount.get();
     }
 }

@@ -23,6 +23,7 @@ The generated OpenAPI/Postman/GraphQL specs can then be fed directly into automa
 - **Scope-aware** -- Only captures traffic for targets in Burp's suite-wide scope.
 - **Scope change monitoring** -- If a target host is removed from scope while recording, the extension automatically pauses and shows a warning dialog explaining which host was removed.
 - **Static asset filtering** -- Automatically ignores JS, CSS, images, fonts, source maps, and other non-API traffic.
+- **Non-blocking architecture** -- All analysis runs on a background thread pool. The extension never blocks Burp's HTTP proxy pipeline, even under heavy traffic.
 
 ### Per-Host Data Isolation
 - **Host column** -- Every captured endpoint displays its host, so traffic from multiple domains is clearly separated.
@@ -104,8 +105,8 @@ java -version
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/api-doc-converter.git
-cd api-doc-converter
+git clone https://github.com/securient/Burp-API-Doc-Converter.git
+cd Burp-API-Doc-Converter
 
 # Build the fat JAR (includes all dependencies)
 ./gradlew shadowJar
@@ -169,7 +170,7 @@ api-doc-converter/
 2. Open Burp Suite
 3. Go to **Extensions** > **Installed** > **Add**
 4. Set **Extension type** to **Java**
-5. Select `api-doc-converter-1.0.0.jar`
+5. Select the `api-doc-converter-*.jar` file
 6. Click **Next**
 
 The extension loads and creates an **API Doc Converter** tab in Burp Suite's top-level tab bar.
@@ -226,6 +227,23 @@ The generated spec is ready to use with tools like Swagger UI, Postman, Insomnia
 - **API discovery** -- Understand what APIs a web application actually uses under the hood, including internal/undocumented endpoints.
 - **Security auditing** -- Use the sensitive data flagging to identify endpoints that handle credentials, tokens, or PII, and the cURL generator for quick manual verification.
 - **Reverse engineering** -- Document a third-party application's API surface by observing its HTTP traffic.
+
+## Contributing
+
+We welcome contributions! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+
+- **Report a bug** -- [Open a bug report](https://github.com/securient/Burp-API-Doc-Converter/issues/new?labels=bug&template=bug_report.md)
+- **Request a feature** -- [Open a feature request](https://github.com/securient/Burp-API-Doc-Converter/issues/new?labels=enhancement&template=feature_request.md)
+- **Submit a PR** -- Fork the repo, create a branch, and open a pull request against `main`
+
+### Areas Where Help is Appreciated
+
+- Additional export formats (HAR, RAML, API Blueprint)
+- WebSocket traffic capture and documentation
+- XML request/response schema inference
+- Improved GraphQL introspection support
+- Unit tests
+- UI/UX improvements
 
 ## Authors
 

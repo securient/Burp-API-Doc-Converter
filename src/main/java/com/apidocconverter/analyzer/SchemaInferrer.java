@@ -25,6 +25,12 @@ public class SchemaInferrer {
     private static final Pattern IPV4_PATTERN = Pattern.compile(
             "^\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}$");
 
+    /** Maximum nesting depth for schema inference. Prevents stack overflow on deeply nested JSON. */
+    private static final int MAX_DEPTH = 10;
+
+    /** Maximum number of properties to process per object. Prevents slow parsing of huge flat objects. */
+    private static final int MAX_PROPERTIES = 50;
+
     private final Gson gson = new Gson();
 
     /**
@@ -36,9 +42,8 @@ public class SchemaInferrer {
         }
         try {
             JsonElement element = JsonParser.parseString(jsonString.trim());
-            return inferFromElement(element);
+            return inferFromElement(element, 0);
         } catch (JsonSyntaxException e) {
-            // Not valid JSON; treat as a plain string
             SchemaNode node = new SchemaNode("string");
             node.setExample(jsonString.length() > 100 ? jsonString.substring(0, 100) : jsonString);
             node.incrementObservationCount();
@@ -47,21 +52,32 @@ public class SchemaInferrer {
     }
 
     /**
-     * Infers a SchemaNode from a Gson JsonElement.
+     * Infers a SchemaNode from a Gson JsonElement (public convenience, starts at depth 0).
      */
     public SchemaNode inferFromElement(JsonElement element) {
+        return inferFromElement(element, 0);
+    }
+
+    private SchemaNode inferFromElement(JsonElement element, int depth) {
         if (element == null || element.isJsonNull()) {
             SchemaNode node = new SchemaNode("null");
             node.incrementObservationCount();
             return node;
         }
 
+        // Depth guard
+        if (depth >= MAX_DEPTH) {
+            SchemaNode node = new SchemaNode("object");
+            node.incrementObservationCount();
+            return node;
+        }
+
         if (element.isJsonObject()) {
-            return inferFromJsonObject(element.getAsJsonObject());
+            return inferFromJsonObject(element.getAsJsonObject(), depth);
         }
 
         if (element.isJsonArray()) {
-            return inferFromJsonArray(element.getAsJsonArray());
+            return inferFromJsonArray(element.getAsJsonArray(), depth);
         }
 
         if (element.isJsonPrimitive()) {
@@ -73,31 +89,32 @@ public class SchemaInferrer {
         return node;
     }
 
-    private SchemaNode inferFromJsonObject(JsonObject obj) {
+    private SchemaNode inferFromJsonObject(JsonObject obj, int depth) {
         SchemaNode node = new SchemaNode("object");
         node.incrementObservationCount();
 
+        int count = 0;
         for (Map.Entry<String, JsonElement> entry : obj.entrySet()) {
+            if (count >= MAX_PROPERTIES) break;
             String key = entry.getKey();
-            SchemaNode childSchema = inferFromElement(entry.getValue());
+            SchemaNode childSchema = inferFromElement(entry.getValue(), depth + 1);
             node.addProperty(key, childSchema);
-            // First observation: all properties are required (SchemaMerger adjusts this)
             node.addRequiredProperty(key);
+            count++;
         }
 
         return node;
     }
 
-    private SchemaNode inferFromJsonArray(JsonArray array) {
+    private SchemaNode inferFromJsonArray(JsonArray array, int depth) {
         SchemaNode node = new SchemaNode("array");
         node.incrementObservationCount();
 
         if (array.size() > 0) {
-            // Infer items schema from the first element, then merge with others
-            SchemaNode itemsSchema = inferFromElement(array.get(0));
+            SchemaNode itemsSchema = inferFromElement(array.get(0), depth + 1);
             SchemaMerger merger = new SchemaMerger();
-            for (int i = 1; i < Math.min(array.size(), 10); i++) { // Sample up to 10 elements
-                SchemaNode otherItem = inferFromElement(array.get(i));
+            for (int i = 1; i < Math.min(array.size(), 5); i++) { // Sample up to 5 elements
+                SchemaNode otherItem = inferFromElement(array.get(i), depth + 1);
                 itemsSchema = merger.merge(itemsSchema, otherItem);
             }
             node.setItems(itemsSchema);

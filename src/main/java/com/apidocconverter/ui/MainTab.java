@@ -29,6 +29,7 @@ public class MainTab extends JPanel implements TrafficRecorder.RecordingStateLis
     private final JTable endpointTable;
     private Timer refreshTimer;
     private volatile String selectedHost; // null means "All Hosts"
+    private volatile int lastRefreshedVersion = -1;
 
     public MainTab(TrafficRecorder recorder) {
         super(new BorderLayout());
@@ -89,8 +90,8 @@ public class MainTab extends JPanel implements TrafficRecorder.RecordingStateLis
         // Register as state listener
         recorder.setStateListener(this);
 
-        // Set up refresh timer (refreshes table every 2 seconds while recording)
-        refreshTimer = new Timer(2000, e -> refreshTable());
+        // Set up refresh timer (refreshes table every 5 seconds, only when data changes)
+        refreshTimer = new Timer(5000, e -> refreshTableIfNeeded());
         refreshTimer.setRepeats(true);
         refreshTimer.start();
     }
@@ -119,6 +120,18 @@ public class MainTab extends JPanel implements TrafficRecorder.RecordingStateLis
     }
 
     /**
+     * Called by the timer. Only refreshes if the data version has changed.
+     */
+    private void refreshTableIfNeeded() {
+        int currentVersion = recorder.getDataVersion();
+        if (currentVersion == lastRefreshedVersion) {
+            return; // Nothing changed, skip the refresh
+        }
+        lastRefreshedVersion = currentVersion;
+        refreshTable();
+    }
+
+    /**
      * Refreshes the endpoint table with current data, filtered by selected host.
      */
     private void refreshTable() {
@@ -136,7 +149,7 @@ public class MainTab extends JPanel implements TrafficRecorder.RecordingStateLis
             toolbar.updateCounts(totalEndpoints, hosts.size());
         }
 
-        // Update host dropdown (preserves current selection)
+        // Update host dropdown (preserves current selection, suppresses events)
         toolbar.updateHostList(recorder.getActiveHostsSorted());
 
         // Restore selection

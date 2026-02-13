@@ -68,20 +68,24 @@ public class AuthDetector {
      * Analyzes an HTTP request and returns detected authentication info.
      */
     public AuthInfo detect(HttpRequest request) {
-        AuthInfo authInfo = new AuthInfo();
+        return detectFromHeaders(request.headers(), request.path());
+    }
 
-        List<HttpHeader> headers = request.headers();
+    /**
+     * Analyzes pre-extracted headers and path for authentication info.
+     * Safe to call from any thread.
+     */
+    public AuthInfo detectFromHeaders(List<HttpHeader> headers, String fullPath) {
+        AuthInfo authInfo = new AuthInfo();
 
         for (HttpHeader header : headers) {
             String name = header.name().toLowerCase();
             String value = header.value();
 
-            // Check Cookie header
             if ("cookie".equals(name) && value != null && !value.isEmpty()) {
                 authInfo.addAuthType(AuthType.COOKIE_SESSION);
             }
 
-            // Check Authorization header
             if ("authorization".equals(name) && value != null) {
                 if (value.toLowerCase().startsWith("bearer ")) {
                     authInfo.addAuthType(AuthType.BEARER_TOKEN);
@@ -90,13 +94,11 @@ public class AuthDetector {
                 }
             }
 
-            // Check for CSRF tokens
             if (CSRF_HEADERS.contains(name)) {
                 authInfo.addAuthType(AuthType.CSRF_TOKEN);
                 authInfo.addCsrfHeaderName(header.name());
             }
 
-            // Check for API key headers
             if (API_KEY_HEADERS.contains(name)) {
                 authInfo.addAuthType(AuthType.API_KEY_HEADER);
                 authInfo.setApiKeyHeaderName(header.name());
@@ -104,9 +106,8 @@ public class AuthDetector {
         }
 
         // Check query parameters for API keys
-        detectApiKeyQueryParams(request, authInfo);
+        detectApiKeyQueryParams(fullPath, authInfo);
 
-        // If no auth detected, mark as NONE
         if (!authInfo.hasAuth()) {
             authInfo.addAuthType(AuthType.NONE);
         }
@@ -114,8 +115,7 @@ public class AuthDetector {
         return authInfo;
     }
 
-    private void detectApiKeyQueryParams(HttpRequest request, AuthInfo authInfo) {
-        String path = request.path();
+    private void detectApiKeyQueryParams(String path, AuthInfo authInfo) {
         int queryIdx = path.indexOf('?');
         if (queryIdx < 0) return;
 
