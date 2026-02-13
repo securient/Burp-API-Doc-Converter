@@ -27,6 +27,7 @@ public class ToolbarPanel extends JPanel {
 
     private ExportListener exportListener;
     private HostFilterListener hostFilterListener;
+    private volatile boolean suppressHostFilterEvents = false;
 
     public interface ExportListener {
         void onExport(String format);
@@ -99,7 +100,7 @@ public class ToolbarPanel extends JPanel {
         hostFilterCombo = new JComboBox<>(new String[]{ALL_HOSTS});
         hostFilterCombo.setToolTipText("Filter endpoints by host (also controls which host is exported)");
         hostFilterCombo.addActionListener(e -> {
-            if (hostFilterListener != null) {
+            if (!suppressHostFilterEvents && hostFilterListener != null) {
                 String selected = (String) hostFilterCombo.getSelectedItem();
                 hostFilterListener.onHostFilterChanged(
                         ALL_HOSTS.equals(selected) ? null : selected);
@@ -203,22 +204,42 @@ public class ToolbarPanel extends JPanel {
      */
     public void updateHostList(java.util.List<String> hosts) {
         SwingUtilities.invokeLater(() -> {
-            String currentSelection = (String) hostFilterCombo.getSelectedItem();
-            hostFilterCombo.removeAllItems();
-            hostFilterCombo.addItem(ALL_HOSTS);
-            for (String host : hosts) {
-                hostFilterCombo.addItem(host);
-            }
-            // Restore selection
-            if (currentSelection != null) {
-                for (int i = 0; i < hostFilterCombo.getItemCount(); i++) {
-                    if (currentSelection.equals(hostFilterCombo.getItemAt(i))) {
-                        hostFilterCombo.setSelectedIndex(i);
-                        return;
+            // Check if the list actually changed to avoid unnecessary rebuilds
+            boolean changed = false;
+            if (hostFilterCombo.getItemCount() != hosts.size() + 1) {
+                changed = true;
+            } else {
+                for (int i = 0; i < hosts.size(); i++) {
+                    if (!hosts.get(i).equals(hostFilterCombo.getItemAt(i + 1))) {
+                        changed = true;
+                        break;
                     }
                 }
             }
-            hostFilterCombo.setSelectedIndex(0); // Fall back to "All Hosts"
+            if (!changed) return;
+
+            // Suppress action listener events while we rebuild the combo box
+            suppressHostFilterEvents = true;
+            try {
+                String currentSelection = (String) hostFilterCombo.getSelectedItem();
+                hostFilterCombo.removeAllItems();
+                hostFilterCombo.addItem(ALL_HOSTS);
+                for (String host : hosts) {
+                    hostFilterCombo.addItem(host);
+                }
+                // Restore selection
+                if (currentSelection != null) {
+                    for (int i = 0; i < hostFilterCombo.getItemCount(); i++) {
+                        if (currentSelection.equals(hostFilterCombo.getItemAt(i))) {
+                            hostFilterCombo.setSelectedIndex(i);
+                            return;
+                        }
+                    }
+                }
+                hostFilterCombo.setSelectedIndex(0);
+            } finally {
+                suppressHostFilterEvents = false;
+            }
         });
     }
 

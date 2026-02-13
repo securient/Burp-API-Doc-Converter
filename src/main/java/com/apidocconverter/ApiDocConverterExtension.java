@@ -50,6 +50,7 @@ public class ApiDocConverterExtension implements BurpExtension {
                 mainTab.dispose();
             }
             recorder.stopRecording();
+            recorder.shutdown();
         });
 
         api.logging().logToOutput("API Doc Converter v1.0.0 loaded successfully!");
