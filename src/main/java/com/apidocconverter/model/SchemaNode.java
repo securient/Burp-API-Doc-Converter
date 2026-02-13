@@ -127,10 +127,25 @@ public class SchemaNode {
     /**
      * Converts this schema node to a Map suitable for JSON/YAML serialization.
      */
+    /**
+     * Converts this schema node to a Map suitable for OpenAPI 3.0.3 JSON/YAML serialization.
+     * Handles compliance rules:
+     * - "null" type is not valid in OpenAPI 3.0.3, converted to nullable string
+     * - "array" type must always have "items", defaults to empty schema if missing
+     */
     public Map<String, Object> toMap() {
         Map<String, Object> map = new LinkedHashMap<>();
-        if (type != null) {
-            map.put("type", type);
+
+        // OpenAPI 3.0.3 does not support "null" as a type.
+        // Convert to "string" with "nullable: true".
+        String outputType = type;
+        if ("null".equals(type)) {
+            outputType = "string";
+            map.put("nullable", true);
+        }
+
+        if (outputType != null) {
+            map.put("type", outputType);
         }
         if (format != null) {
             map.put("format", format);
@@ -138,7 +153,7 @@ public class SchemaNode {
         if (!enumValues.isEmpty()) {
             map.put("enum", new ArrayList<>(enumValues));
         }
-        if ("object".equals(type) && !properties.isEmpty()) {
+        if ("object".equals(outputType) && !properties.isEmpty()) {
             Map<String, Object> propsMap = new LinkedHashMap<>();
             for (Map.Entry<String, SchemaNode> entry : properties.entrySet()) {
                 propsMap.put(entry.getKey(), entry.getValue().toMap());
@@ -148,8 +163,14 @@ public class SchemaNode {
                 map.put("required", new ArrayList<>(requiredProperties));
             }
         }
-        if ("array".equals(type) && items != null) {
-            map.put("items", items.toMap());
+        if ("array".equals(outputType)) {
+            // OpenAPI 3.0.3 requires "items" for array types. Always include it.
+            if (items != null) {
+                map.put("items", items.toMap());
+            } else {
+                // Empty schema: accepts any type
+                map.put("items", new LinkedHashMap<>());
+            }
         }
         if (example != null) {
             map.put("example", example);

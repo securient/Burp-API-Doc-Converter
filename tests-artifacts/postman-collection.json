@@ -1,0 +1,1545 @@
+{
+  "info": {
+    "name": "Captured API Collection",
+    "description": "API collection auto-generated from captured HTTP traffic by API Doc Converter.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://www.axios.com",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Local",
+      "item": [
+        {
+          "name": "GET /local/atlanta",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/local/atlanta",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "local",
+                "atlanta"
+              ],
+              "query": [
+                {
+                  "key": "utm_source",
+                  "value": "nationalPage"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /local/san-francisco/{id}/{id}/{id}/{token}",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/local/san-francisco/{id}/{id}/{id}/{token}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "local",
+                "san-francisco",
+                ":id",
+                ":id",
+                ":id",
+                ":token"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "2026"
+                },
+                {
+                  "key": "token",
+                  "value": "cathartic-crying-spots-san-francisco-valentines-day"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /local/san-francisco",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/local/san-francisco",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "local",
+                "san-francisco"
+              ],
+              "query": [
+                {
+                  "key": "utm_source",
+                  "value": "nationalPage"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /local/san-francisco",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/local/san-francisco",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "local",
+                "san-francisco"
+              ],
+              "query": [
+                {
+                  "key": "utm_source",
+                  "value": "nationalPage"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "d5fa36ece54e0f4127092f7956b0ab3b7c7696fc8194139cfa4d7a4c9fd9a460",
+                  "value": "p8VdnQsNsnBUj5_4H.J8z14xOYboq0uAXwLXqm7InmQ-1771003187-1.2.1.1-hhOwHn9WArIJcYklnueDjZn08rWcktIBw_ThdlhJkg42g2l1YL0P57qOvn63q.dL3VMbKj1ZvgEcla7Hd6r7hTLQlhLNblugWChQRf3NTYchQw2__.zAavW3MJ4Q7UE6vMpjnnvnZ",
+                  "type": "text"
+                },
+                {
+                  "key": "72d604f241bf2f7be030a43ae61f209a302baa5e165cf61a9e2d5b7713e2512a",
+                  "value": "n1hoaSh7j8njyc70xlCLpHVPW7d3nRIxzGPpAu6Z2HU-1771003187-1.2.1.1-jvhyyf.bCgjFvg1DdKNXZHfo91l6heEY1tMLuvDb49UJHrU3FsypLDyzQFBjNgBpoAZJibMAvrwV_vl9.ovSz01Vbs7AcNgEXYleUB0KvMAT3np0QfX25wQ818H00BAqm7Reilxnd",
+                  "type": "text"
+                },
+                {
+                  "key": "581fcd6dc4233d89b2b0670f29508a7a1d4e645dcefd298311a05b659699f9e8",
+                  "value": "uxOMnVdrk7ssQDBsdq.XyYJfo3dXg4T8w_txFcC1NbQ-1771003188-1.0.1.1-7L4syAWYI2AwgD.NDpJ9D7oSPynTJL7KMvb5ZRxV.79IR9zvJpZztcyyv0jVyj1xE7kT2k9pYyirF3HRrtc83JmI30.esUHDeKT1oCgnfJ4JCQyNDso_CWb6rFbyjCKgkDxz4dB4e",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "root",
+      "item": [
+        {
+          "name": "GET /",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": []
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/v1/{token}",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/{token}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                ":token"
+              ],
+              "query": [
+                {
+                  "key": "userId",
+                  "value": "13dd278c-b924-4f2d-a472-8a5a01d779a4"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "token",
+                  "value": "newsletter-subscriptions"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /{id}/{id}/{id}/{token}",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/{id}/{id}/{id}/{token}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                ":id",
+                ":id",
+                ":id",
+                ":token"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "2026"
+                },
+                {
+                  "key": "token",
+                  "value": "axios-jim-vandehei-chatgpt-learn-insecurity"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "3771763b05540afcdf986c6ac5825af3fb28ccd58bd6baaa5cc8d5e1ba5bf0cc",
+                  "value": "KFzparYxxB2tFQmdlh8PneZ09cmY5AiV6NfHL2SH3VQ-1771013314-1.2.1.1-X71wuQ5EgXKypgr8exDS0yL6Qt4z53zRBE3zxJG22dA6FE3yEKs4IwcJw3dBO9WaPAGMnm6LBkCwNiw8Q1nKfxI3szksHCSHcKWbKNjQ3LxWVw_Fl1wemRZPVIsGtgd2BSDmp_S3m",
+                  "type": "text"
+                },
+                {
+                  "key": "349af296a49ff4c22146db2b9382647bc3bb6f40b10732bb64250723f58e1052",
+                  "value": "3GiYTFbF9lka1RzxNBA4iQSxd15I5tmVIktbAIysJEA-1771013314-1.2.1.1-DF5VPi8Hd34HDGD.W03tdu6L4OkIo2aAOY.pAvkx668ZVp32XnWjEeN3_.sy3ez8xG2Lkt3UzuwBQ2oTEgqcbTckw.KwU9yVIAVkGbNfflSwMwH0POe7NKKRxTN03Nq5iLT_QoC08",
+                  "type": "text"
+                },
+                {
+                  "key": "7fb106b360534029d23d14ca08f95464c273d7e8df8f373d674dd11c845da6e3",
+                  "value": "0elo9as9P2tuyeR5yGOBk6qVybjgf9whTWlVK7U8vtg-1771013315-1.0.1.1-T7N8psPdNZ9xxf3Ui0OdpuckPWT343HDAoOC1OkEoF0vjEQP2t_yNvd.9eWMr6aomf9JrjJp0tDQl1_W7cFJ0pf9Ho4rxZBta4iN6a51wH7A_mP_Hzz.y4prH0SFs9IIUo66LH4Cx",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Cdn-cgi",
+      "item": [
+        {
+          "name": "POST /cdn-cgi/challenge-platform/h/g/flow/ov1/192803491:1770999172:vw2SCw5s5Gwz1ZfEWc_MJBhqqReuq8wi25Vp2VKJ1dc/9cd5fded8e03bffc/{token}",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/cdn-cgi/challenge-platform/h/g/flow/ov1/192803491:1770999172:vw2SCw5s5Gwz1ZfEWc_MJBhqqReuq8wi25Vp2VKJ1dc/9cd5fded8e03bffc/{token}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "cdn-cgi",
+                "challenge-platform",
+                "h",
+                "g",
+                "flow",
+                "ov1",
+                "192803491:1770999172:vw2SCw5s5Gwz1ZfEWc_MJBhqqReuq8wi25Vp2VKJ1dc",
+                "9cd5fded8e03bffc",
+                ":token"
+              ],
+              "variable": [
+                {
+                  "key": "token",
+                  "value": "vCF.kecgiwWSl1rLLW9B8tPHFYJe_eMQP5eTDD.hR8E-1771003179-1.2.1.1-omnLr1V4dSeePJs87ibg5ha6lmqCnNbOszmZCYxWH6wS7Tq8HXLUQsN0UuOuM6mK"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/plain"
+              }
+            ]
+          },
+          "response": []
+        },
+        {
+          "name": "POST /cdn-cgi/challenge-platform/h/g/flow/ov1/1125982820:1771009906:HQkQnqtjA5FiuiezBK5PQMK9KE2ZH66DRFcTIO6-Q40/9cd6f55d5baeeb25/{token}",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/cdn-cgi/challenge-platform/h/g/flow/ov1/1125982820:1771009906:HQkQnqtjA5FiuiezBK5PQMK9KE2ZH66DRFcTIO6-Q40/9cd6f55d5baeeb25/{token}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "cdn-cgi",
+                "challenge-platform",
+                "h",
+                "g",
+                "flow",
+                "ov1",
+                "1125982820:1771009906:HQkQnqtjA5FiuiezBK5PQMK9KE2ZH66DRFcTIO6-Q40",
+                "9cd6f55d5baeeb25",
+                ":token"
+              ],
+              "variable": [
+                {
+                  "key": "token",
+                  "value": "YaAltDJJEQcmhsQ2l3aBdzV5ObiE97IYy6C11MfwbLE-1771013314-1.2.1.1-RzMMYkXZN1Hq5cDM7YDDUYRl88_eGaXE037Y65jsMUcuO9QD16fQl9tFc_ZpE2oP"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/plain"
+              }
+            ]
+          },
+          "response": []
+        },
+        {
+          "name": "POST /cdn-cgi/challenge-platform/h/g/flow/ov1/1054430152:1771002535:kOdfDr5n4Rz8SdCI2xPqcMz3fSCzlMHDoaO1py2vgrQ/9cd5fe1f6c2abffc/{token}",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/cdn-cgi/challenge-platform/h/g/flow/ov1/1054430152:1771002535:kOdfDr5n4Rz8SdCI2xPqcMz3fSCzlMHDoaO1py2vgrQ/9cd5fe1f6c2abffc/{token}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "cdn-cgi",
+                "challenge-platform",
+                "h",
+                "g",
+                "flow",
+                "ov1",
+                "1054430152:1771002535:kOdfDr5n4Rz8SdCI2xPqcMz3fSCzlMHDoaO1py2vgrQ",
+                "9cd5fe1f6c2abffc",
+                ":token"
+              ],
+              "variable": [
+                {
+                  "key": "token",
+                  "value": "PjHV35k7sGsMxl2QwaGqm5iU7bUJDNZOGD82oXm_yog-1771003187-1.2.1.1-zDhPmxUyqiR20Y3X0DFItF6x7sWXWgqbYHR8uKtrrByoIRfhBnuAZJ_KPwK41wFF"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/plain"
+              }
+            ]
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "_next",
+      "item": [
+        {
+          "name": "GET /_next/image",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/_next/image",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "_next",
+                "image"
+              ],
+              "query": [
+                {
+                  "key": "url",
+                  "value": "https://static.axios.com/img/author-default.png"
+                },
+                {
+                  "key": "w",
+                  "value": "128"
+                },
+                {
+                  "key": "q",
+                  "value": "75"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /_next/data/{token}/technology.json",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/_next/data/{token}/technology.json",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "_next",
+                "data",
+                ":token",
+                "technology.json"
+              ],
+              "query": [
+                {
+                  "key": "slug",
+                  "value": "technology"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "token",
+                  "value": "kOdjRQQcwksyxk6AyavyH"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /_next/data/{token}/health.json",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/_next/data/{token}/health.json",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "_next",
+                "data",
+                ":token",
+                "health.json"
+              ],
+              "query": [
+                {
+                  "key": "slug",
+                  "value": "health"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "token",
+                  "value": "kOdjRQQcwksyxk6AyavyH"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /_next/data/{token}/{token}",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/_next/data/{token}/{token}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "_next",
+                "data",
+                ":token",
+                ":token"
+              ],
+              "query": [
+                {
+                  "key": "slug",
+                  "value": "politics-policy"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "token",
+                  "value": "kOdjRQQcwksyxk6AyavyH"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /_next/data/{token}/local/atlanta.json",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/_next/data/{token}/local/atlanta.json",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "_next",
+                "data",
+                ":token",
+                "local",
+                "atlanta.json"
+              ],
+              "query": [
+                {
+                  "key": "audienceSlug",
+                  "value": "atlanta"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "token",
+                  "value": "BYfwM3Xw3afkRjw_PAylk"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /_next/data/{token}/local/san-francisco/news.json",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/_next/data/{token}/local/san-francisco/news.json",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "_next",
+                "data",
+                ":token",
+                "local",
+                "san-francisco",
+                "news.json"
+              ],
+              "query": [
+                {
+                  "key": "audienceSlug",
+                  "value": "san-francisco"
+                },
+                {
+                  "key": "yearOrSection",
+                  "value": "news"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "token",
+                  "value": "BYfwM3Xw3afkRjw_PAylk"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /_next/data/{token}/business.json",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/_next/data/{token}/business.json",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "_next",
+                "data",
+                ":token",
+                "business.json"
+              ],
+              "query": [
+                {
+                  "key": "slug",
+                  "value": "business"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "token",
+                  "value": "kOdjRQQcwksyxk6AyavyH"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /_next/data/{token}/local/san-francisco/business.json",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/_next/data/{token}/local/san-francisco/business.json",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "_next",
+                "data",
+                ":token",
+                "local",
+                "san-francisco",
+                "business.json"
+              ],
+              "query": [
+                {
+                  "key": "audienceSlug",
+                  "value": "san-francisco"
+                },
+                {
+                  "key": "yearOrSection",
+                  "value": "business"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "token",
+                  "value": "BYfwM3Xw3afkRjw_PAylk"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /_next/data/{token}/energy-climate.json",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/_next/data/{token}/energy-climate.json",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "_next",
+                "data",
+                ":token",
+                "energy-climate.json"
+              ],
+              "query": [
+                {
+                  "key": "slug",
+                  "value": "energy-climate"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "token",
+                  "value": "kOdjRQQcwksyxk6AyavyH"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /_next/data/{token}/local/san-francisco/politics.json",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/_next/data/{token}/local/san-francisco/politics.json",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "_next",
+                "data",
+                ":token",
+                "local",
+                "san-francisco",
+                "politics.json"
+              ],
+              "query": [
+                {
+                  "key": "audienceSlug",
+                  "value": "san-francisco"
+                },
+                {
+                  "key": "yearOrSection",
+                  "value": "politics"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "token",
+                  "value": "BYfwM3Xw3afkRjw_PAylk"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /_next/data/{token}/local/san-francisco/{id}/{id}/{id}/{token}",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/_next/data/{token}/local/san-francisco/{id}/{id}/{id}/{token}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "_next",
+                "data",
+                ":token",
+                "local",
+                "san-francisco",
+                ":id",
+                ":id",
+                ":id",
+                ":token"
+              ],
+              "query": [
+                {
+                  "key": "audienceSlug",
+                  "value": "san-francisco"
+                },
+                {
+                  "key": "yearOrSection",
+                  "value": "2025"
+                },
+                {
+                  "key": "month",
+                  "value": "08"
+                },
+                {
+                  "key": "day",
+                  "value": "01"
+                },
+                {
+                  "key": "contentSlug",
+                  "value": "adult-sports-league"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "token",
+                  "value": "BYfwM3Xw3afkRjw_PAylk"
+                },
+                {
+                  "key": "id",
+                  "value": "2025"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /_next/data/{token}/local/san-francisco/business-brief.json",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/_next/data/{token}/local/san-francisco/business-brief.json",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "_next",
+                "data",
+                ":token",
+                "local",
+                "san-francisco",
+                "business-brief.json"
+              ],
+              "query": [
+                {
+                  "key": "audienceSlug",
+                  "value": "san-francisco"
+                },
+                {
+                  "key": "yearOrSection",
+                  "value": "business-brief"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "token",
+                  "value": "BYfwM3Xw3afkRjw_PAylk"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /_next/data/{token}/newsletters/{token}",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/_next/data/{token}/newsletters/{token}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "_next",
+                "data",
+                ":token",
+                "newsletters",
+                ":token"
+              ],
+              "query": [
+                {
+                  "key": "contentSlug",
+                  "value": "axios-san-francisco"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "token",
+                  "value": "BYfwM3Xw3afkRjw_PAylk"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /_next/data/{token}/technology/tiktok-news.json",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/_next/data/{token}/technology/tiktok-news.json",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "_next",
+                "data",
+                ":token",
+                "technology",
+                "tiktok-news.json"
+              ],
+              "query": [
+                {
+                  "key": "slug",
+                  "value": "technology"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "token",
+                  "value": "kOdjRQQcwksyxk6AyavyH"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /_next/data/{token}/technology/cybersecurity.json",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/_next/data/{token}/technology/cybersecurity.json",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "_next",
+                "data",
+                ":token",
+                "technology",
+                "cybersecurity.json"
+              ],
+              "query": [
+                {
+                  "key": "slug",
+                  "value": "technology"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "token",
+                  "value": "kOdjRQQcwksyxk6AyavyH"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /_next/data/{token}/index.json",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/_next/data/{token}/index.json",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "_next",
+                "data",
+                ":token",
+                "index.json"
+              ],
+              "variable": [
+                {
+                  "key": "token",
+                  "value": "BYfwM3Xw3afkRjw_PAylk"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /_next/data/{token}/local/san-francisco/super-bowl.json",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/_next/data/{token}/local/san-francisco/super-bowl.json",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "_next",
+                "data",
+                ":token",
+                "local",
+                "san-francisco",
+                "super-bowl.json"
+              ],
+              "query": [
+                {
+                  "key": "audienceSlug",
+                  "value": "san-francisco"
+                },
+                {
+                  "key": "yearOrSection",
+                  "value": "super-bowl"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "token",
+                  "value": "BYfwM3Xw3afkRjw_PAylk"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /_next/data/{token}/technology/big-tech.json",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/_next/data/{token}/technology/big-tech.json",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "_next",
+                "data",
+                ":token",
+                "technology",
+                "big-tech.json"
+              ],
+              "query": [
+                {
+                  "key": "slug",
+                  "value": "technology"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "token",
+                  "value": "kOdjRQQcwksyxk6AyavyH"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /_next/data/{token}/local/san-francisco/real-estate.json",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/_next/data/{token}/local/san-francisco/real-estate.json",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "_next",
+                "data",
+                ":token",
+                "local",
+                "san-francisco",
+                "real-estate.json"
+              ],
+              "query": [
+                {
+                  "key": "audienceSlug",
+                  "value": "san-francisco"
+                },
+                {
+                  "key": "yearOrSection",
+                  "value": "real-estate"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "token",
+                  "value": "BYfwM3Xw3afkRjw_PAylk"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /_next/data/{token}/technology/social-media.json",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/_next/data/{token}/technology/social-media.json",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "_next",
+                "data",
+                ":token",
+                "technology",
+                "social-media.json"
+              ],
+              "query": [
+                {
+                  "key": "slug",
+                  "value": "technology"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "token",
+                  "value": "kOdjRQQcwksyxk6AyavyH"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /_next/data/{token}/the-axios-show.json",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/_next/data/{token}/the-axios-show.json",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "_next",
+                "data",
+                ":token",
+                "the-axios-show.json"
+              ],
+              "variable": [
+                {
+                  "key": "token",
+                  "value": "BYfwM3Xw3afkRjw_PAylk"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /_next/data/{token}/local/san-francisco/sports.json",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/_next/data/{token}/local/san-francisco/sports.json",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "_next",
+                "data",
+                ":token",
+                "local",
+                "san-francisco",
+                "sports.json"
+              ],
+              "query": [
+                {
+                  "key": "audienceSlug",
+                  "value": "san-francisco"
+                },
+                {
+                  "key": "yearOrSection",
+                  "value": "sports"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "token",
+                  "value": "BYfwM3Xw3afkRjw_PAylk"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /_next/data/{token}/local/san-francisco/things-to-do.json",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/_next/data/{token}/local/san-francisco/things-to-do.json",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "_next",
+                "data",
+                ":token",
+                "local",
+                "san-francisco",
+                "things-to-do.json"
+              ],
+              "query": [
+                {
+                  "key": "audienceSlug",
+                  "value": "san-francisco"
+                },
+                {
+                  "key": "yearOrSection",
+                  "value": "things-to-do"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "token",
+                  "value": "BYfwM3Xw3afkRjw_PAylk"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /_next/data/{token}/technology/{token}",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/_next/data/{token}/technology/{token}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "_next",
+                "data",
+                ":token",
+                "technology",
+                ":token"
+              ],
+              "query": [
+                {
+                  "key": "slug",
+                  "value": "technology"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "token",
+                  "value": "kOdjRQQcwksyxk6AyavyH"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /_next/data/{token}/local/san-francisco.json",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/_next/data/{token}/local/san-francisco.json",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "_next",
+                "data",
+                ":token",
+                "local",
+                "san-francisco.json"
+              ],
+              "query": [
+                {
+                  "key": "audienceSlug",
+                  "value": "san-francisco"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "token",
+                  "value": "BYfwM3Xw3afkRjw_PAylk"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /_next/data/{token}/local/san-francisco/membership.json",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/_next/data/{token}/local/san-francisco/membership.json",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "_next",
+                "data",
+                ":token",
+                "local",
+                "san-francisco",
+                "membership.json"
+              ],
+              "query": [
+                {
+                  "key": "audienceSlug",
+                  "value": "san-francisco"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "token",
+                  "value": "BYfwM3Xw3afkRjw_PAylk"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /_next/data/{token}/local/san-francisco/food-and-drink.json",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/_next/data/{token}/local/san-francisco/food-and-drink.json",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "_next",
+                "data",
+                ":token",
+                "local",
+                "san-francisco",
+                "food-and-drink.json"
+              ],
+              "query": [
+                {
+                  "key": "audienceSlug",
+                  "value": "san-francisco"
+                },
+                {
+                  "key": "yearOrSection",
+                  "value": "food-and-drink"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "token",
+                  "value": "BYfwM3Xw3afkRjw_PAylk"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "GET /api/auth/session",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/session",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "session"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Subscriptions",
+      "item": [
+        {
+          "name": "GET /api/v1/subscriptions",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/subscriptions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "subscriptions"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Mixed-content",
+      "item": [
+        {
+          "name": "GET /api/v2/mixed-content",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/mixed-content",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "mixed-content"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "published"
+                },
+                {
+                  "key": "pageSize",
+                  "value": "5"
+                },
+                {
+                  "key": "includeOnSite",
+                  "value": "true"
+                },
+                {
+                  "key": "audienceIds",
+                  "value": "547e0a92-f99b-4130-87ea-0d2295235af3"
+                },
+                {
+                  "key": "orderBy",
+                  "value": "ORDER_BY_PAGEVIEW_RANK_MONTH"
+                },
+                {
+                  "key": "contentTypes",
+                  "value": "CONTENT_TYPE_FILTER_STORY"
+                },
+                {
+                  "key": "publishedEndDate",
+                  "value": "2026-02-13T17:19:57.705Z"
+                },
+                {
+                  "key": "publishedStartDate",
+                  "value": "2026-01-14T17:19:57.705Z"
+                },
+                {
+                  "key": "page_size",
+                  "value": "8"
+                },
+                {
+                  "key": "content_types",
+                  "value": "1"
+                },
+                {
+                  "key": "tag_ids",
+                  "value": "90f07af5-8887-4248-8f8d-2cd321dbb477"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "User-licenses",
+      "item": [
+        {
+          "name": "GET /api/v1/user-licenses",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/user-licenses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "user-licenses"
+              ],
+              "query": [
+                {
+                  "key": "userId",
+                  "value": "13dd278c-b924-4f2d-a472-8a5a01d779a4"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Me",
+      "item": [
+        {
+          "name": "GET /api/v1/me",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "me"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Axios-web",
+      "item": [
+        {
+          "name": "GET /api/axios-web/get-story/by-id/{uuid}",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/axios-web/get-story/by-id/{uuid}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "axios-web",
+                "get-story",
+                "by-id",
+                ":uuid"
+              ],
+              "variable": [
+                {
+                  "key": "uuid",
+                  "value": "60bf0a4d-728f-489b-8581-8a5d111c58ba"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Render",
+      "item": [
+        {
+          "name": "GET /api/render/audiences",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/render/audiences",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "render",
+                "audiences"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "The-axios-show",
+      "item": [
+        {
+          "name": "GET /the-axios-show",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/the-axios-show",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "the-axios-show"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

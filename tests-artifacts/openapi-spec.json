@@ -1,0 +1,1820 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Captured API Specification",
+    "description": "API specification auto-generated from captured HTTP traffic by API Doc Converter.\nGenerated: 2026-02-13T15:53:48.768023",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://www.axios.com"
+    },
+    {
+      "url": "https://api.axios.com"
+    }
+  ],
+  "paths": {
+    "/api/axios-web/dto/card/{uuid}": {
+      "get": {
+        "summary": "Auto-captured GET /api/axios-web/dto/card/{uuid}",
+        "tags": [
+          "Axios-web"
+        ],
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "example": "b171641a-17b1-43a2-9890-2eb14718fa9b"
+            },
+            "example": "b171641a-17b1-43a2-9890-2eb14718fa9b"
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "slim"
+            },
+            "example": "slim"
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "PAC"
+            },
+            "example": "PAC"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "HTTP 200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid",
+                      "example": "b171641a-17b1-43a2-9890-2eb14718fa9b"
+                    },
+                    "type": {
+                      "type": "string",
+                      "example": "PAC"
+                    },
+                    "content": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid",
+                          "example": "b171641a-17b1-43a2-9890-2eb14718fa9b"
+                        },
+                        "headline": {
+                          "type": "string",
+                          "example": "SkyFi raises $12.7 million amid overhead imagery boom"
+                        },
+                        "permalink": {
+                          "type": "string",
+                          "example": "https://www.axios.com/2026/01/14/skyfi-seriesa-satellite-imagery-geoint"
+                        },
+                        "audienceId": {
+                          "type": "string",
+                          "format": "uuid",
+                          "example": "4970ae44-6974-43aa-b21b-3858b622de55"
+                        },
+                        "audienceType": {
+                          "type": "string",
+                          "example": "core"
+                        },
+                        "thumbnail": {
+                          "type": "object",
+                          "properties": {
+                            "alt": {
+                              "type": "string",
+                              "example": "Black and white satellite radar image showing a detailed view of Kaliningrad Oblast, Russia, including docks, waterways, urban areas, and a fortified structure near the coast."
+                            },
+                            "cropSet": {
+                              "type": "object",
+                              "properties": {
+                                "1x1": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "url": {
+                                        "type": "string",
+                                        "example": "https://images.axios.com/8jG0acw5GnEcWnpVU9_RiGT9Ogo=/151x0:2151x2000/320x320/2026/01/12/1768223394353.png"
+                                      },
+                                      "width": {
+                                        "type": "integer",
+                                        "format": "int32",
+                                        "example": 320
+                                      },
+                                      "height": {
+                                        "type": "integer",
+                                        "format": "int32",
+                                        "example": 320
+                                      }
+                                    },
+                                    "required": [
+                                      "url",
+                                      "width",
+                                      "height"
+                                    ]
+                                  }
+                                },
+                                "16x9": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "url": {
+                                        "type": "string",
+                                        "example": "https://images.axios.com/fyg092qzaA0Zxv3YHmCw2einXDk=/0x149:3000x1837/320x180/2026/01/12/1768223394353.png"
+                                      },
+                                      "width": {
+                                        "type": "integer",
+                                        "format": "int32",
+                                        "example": 320
+                                      },
+                                      "height": {
+                                        "type": "integer",
+                                        "format": "int32",
+                                        "example": 180
+                                      }
+                                    },
+                                    "required": [
+                                      "url",
+                                      "width",
+                                      "height"
+                                    ]
+                                  }
+                                }
+                              },
+                              "required": [
+                                "1x1",
+                                "16x9"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "alt",
+                            "cropSet"
+                          ]
+                        },
+                        "primaryEmbed": {
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        "rubrics": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "label": {
+                                "type": "string",
+                                "example": "Technology"
+                              },
+                              "variant": {
+                                "type": "string",
+                                "example": "primary"
+                              },
+                              "elementType": {
+                                "type": "string",
+                                "example": "anchor"
+                              },
+                              "route": {
+                                "type": "string",
+                                "example": "topic"
+                              },
+                              "params": {
+                                "type": "object",
+                                "properties": {
+                                  "topicSlug": {
+                                    "type": "string",
+                                    "example": "technology"
+                                  }
+                                },
+                                "required": [
+                                  "topicSlug"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "label",
+                              "variant",
+                              "elementType",
+                              "route",
+                              "params"
+                            ]
+                          }
+                        },
+                        "goDeeper": {
+                          "type": "object",
+                          "properties": {
+                            "headline": {
+                              "type": "string",
+                              "example": "SkyFi raises $12.7 million amid overhead imagery boom"
+                            },
+                            "keepReadingMins": {
+                              "type": "string",
+                              "example": "1"
+                            },
+                            "keepReadingData": {
+                              "type": "object",
+                              "properties": {
+                                "buttonText": {
+                                  "type": "string",
+                                  "example": "Go deeper"
+                                },
+                                "showWordCount": {
+                                  "type": "boolean",
+                                  "example": true
+                                }
+                              },
+                              "required": [
+                                "buttonText",
+                                "showWordCount"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "headline",
+                            "keepReadingMins",
+                            "keepReadingData"
+                          ]
+                        },
+                        "multiBylineProps": {
+                          "type": "object",
+                          "properties": {
+                            "last_published": {
+                              "type": "string",
+                              "example": "2026-01-14T11:30:04.362382Z"
+                            },
+                            "published_date": {
+                              "type": "string",
+                              "example": "2026-01-14T11:30:04Z"
+                            },
+                            "audience": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "format": "uuid",
+                                  "example": "4970ae44-6974-43aa-b21b-3858b622de55"
+                                },
+                                "name": {
+                                  "type": "string",
+                                  "example": "National"
+                                },
+                                "slug": {
+                                  "type": "string",
+                                  "example": "national"
+                                },
+                                "audience_type": {
+                                  "type": "string",
+                                  "example": "core"
+                                },
+                                "timezone": {
+                                  "type": "string",
+                                  "example": "America/New_York"
+                                },
+                                "default_paywall_status": {
+                                  "type": "string",
+                                  "example": "hidden"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "name",
+                                "slug",
+                                "audience_type",
+                                "timezone",
+                                "default_paywall_status"
+                              ]
+                            },
+                            "authors": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "username": {
+                                    "type": "string",
+                                    "format": "email",
+                                    "example": "colin.demarest@axios.com"
+                                  },
+                                  "avatar_url": {
+                                    "type": "string",
+                                    "example": "https://images.axios.com/Y0DD_-k_oXMDKHMwVwYwFQIF0IY=/52x0/smart/2024/05/17/1715944199515.jpg"
+                                  },
+                                  "display_name": {
+                                    "type": "string",
+                                    "example": "Colin Demarest"
+                                  },
+                                  "subscription": {
+                                    "type": "object",
+                                    "properties": {
+                                      "name": {
+                                        "type": "string",
+                                        "example": "Axios Generate"
+                                      },
+                                      "slug": {
+                                        "type": "string",
+                                        "example": "axios-generate"
+                                      },
+                                      "audience": {
+                                        "type": "object",
+                                        "properties": {
+                                          "slug": {
+                                            "type": "string",
+                                            "example": "generate"
+                                          },
+                                          "name": {
+                                            "type": "string",
+                                            "example": "Generate"
+                                          },
+                                          "audience_type": {
+                                            "type": "string",
+                                            "example": "core"
+                                          }
+                                        },
+                                        "required": [
+                                          "slug",
+                                          "name",
+                                          "audience_type"
+                                        ]
+                                      }
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "username",
+                                  "avatar_url",
+                                  "display_name",
+                                  "subscription"
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "last_published",
+                            "published_date",
+                            "audience",
+                            "authors"
+                          ]
+                        },
+                        "timestamp": {
+                          "type": "string",
+                          "example": "2026-01-14T11:30:04Z"
+                        },
+                        "credits": {
+                          "type": "object",
+                          "properties": {
+                            "byline": {
+                              "nullable": true,
+                              "type": "string"
+                            },
+                            "photo": {
+                              "type": "string",
+                              "example": "https://images.axios.com/Y0DD_-k_oXMDKHMwVwYwFQIF0IY=/52x0/smart/2024/05/17/1715944199515.jpg"
+                            },
+                            "authors": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "username": {
+                                    "type": "string",
+                                    "format": "email",
+                                    "example": "colin.demarest@axios.com"
+                                  },
+                                  "avatar_url": {
+                                    "type": "string",
+                                    "example": "https://images.axios.com/Y0DD_-k_oXMDKHMwVwYwFQIF0IY=/52x0/smart/2024/05/17/1715944199515.jpg"
+                                  },
+                                  "display_name": {
+                                    "type": "string",
+                                    "example": "Colin Demarest"
+                                  },
+                                  "subscription": {
+                                    "type": "object",
+                                    "properties": {
+                                      "name": {
+                                        "type": "string",
+                                        "example": "Axios Generate"
+                                      },
+                                      "slug": {
+                                        "type": "string",
+                                        "example": "axios-generate"
+                                      },
+                                      "audience": {
+                                        "type": "object",
+                                        "properties": {
+                                          "slug": {
+                                            "type": "string",
+                                            "example": "generate"
+                                          },
+                                          "name": {
+                                            "type": "string",
+                                            "example": "Generate"
+                                          },
+                                          "audience_type": {
+                                            "type": "string",
+                                            "example": "core"
+                                          }
+                                        },
+                                        "required": [
+                                          "slug",
+                                          "name",
+                                          "audience_type"
+                                        ]
+                                      }
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "username",
+                                  "avatar_url",
+                                  "display_name",
+                                  "subscription"
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "byline",
+                            "photo",
+                            "authors"
+                          ]
+                        },
+                        "caption": {
+                          "type": "string",
+                          "example": "<p>Synthetic aperture radar satellite imagery of Kaliningrad Oblast, Russia, in October 2025. Photo: Courtesy of SkyFi</p>"
+                        },
+                        "homepage_unit_title": {
+                          "type": "string",
+                          "example": "In the AI boom, this company is suddenly flying high"
+                        },
+                        "isLive": {
+                          "type": "boolean",
+                          "example": false
+                        },
+                        "formattedStoryPublishedDate": {
+                          "type": "string",
+                          "example": "Jan 14, 2026"
+                        },
+                        "rubricTextOverHeadline": {
+                          "type": "string",
+                          "example": ""
+                        },
+                        "defaultPaywallStatus": {
+                          "type": "string",
+                          "example": "hidden"
+                        },
+                        "embedFallback": {
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        "relativeURL": {
+                          "type": "string",
+                          "example": "/2026/01/14/skyfi-seriesa-satellite-imagery-geoint"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "headline",
+                        "permalink",
+                        "audienceId",
+                        "audienceType",
+                        "thumbnail",
+                        "primaryEmbed",
+                        "rubrics",
+                        "goDeeper",
+                        "multiBylineProps",
+                        "timestamp",
+                        "credits",
+                        "caption",
+                        "homepage_unit_title",
+                        "isLive",
+                        "formattedStoryPublishedDate",
+                        "rubricTextOverHeadline",
+                        "defaultPaywallStatus",
+                        "embedFallback",
+                        "relativeURL"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "type",
+                    "content"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "csrfToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/wall-status": {
+      "get": {
+        "summary": "Auto-captured GET /api/v1/wall-status",
+        "tags": [
+          "Wall-status"
+        ],
+        "parameters": [
+          {
+            "name": "contentId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "example": "77117fa6-0fde-4565-b8c0-145396c9bb93"
+            },
+            "example": "77117fa6-0fde-4565-b8c0-145396c9bb93"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "HTTP 200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid",
+                      "example": "77117fa6-0fde-4565-b8c0-145396c9bb93"
+                    },
+                    "paywallStatus": {
+                      "type": "integer",
+                      "format": "int32",
+                      "example": 3
+                    },
+                    "statusCode": {
+                      "type": "integer",
+                      "format": "int32",
+                      "example": 401
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "paywallStatus",
+                    "statusCode"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "csrfToken": []
+          }
+        ]
+      }
+    },
+    "/newsletters/axios-markets": {
+      "get": {
+        "summary": "Auto-captured GET /newsletters/axios-markets",
+        "tags": [
+          "Newsletters"
+        ],
+        "responses": {
+          "200": {
+            "description": "Observed response (no schema captured)"
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ]
+      }
+    },
+    "/api/auth/session": {
+      "get": {
+        "summary": "Auto-captured GET /api/auth/session",
+        "tags": [
+          "Auth"
+        ],
+        "responses": {
+          "200": {
+            "description": "HTTP 200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ]
+      }
+    },
+    "/_next/data/{token}/index.json": {
+      "get": {
+        "summary": "Auto-captured GET /_next/data/{token}/index.json",
+        "tags": [
+          "_next"
+        ],
+        "parameters": [
+          {
+            "name": "token",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "OAG7NNuCtu78b9ySz279m"
+            },
+            "example": "OAG7NNuCtu78b9ySz279m"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Observed response (no schema captured)"
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ]
+      }
+    },
+    "/newsletters": {
+      "get": {
+        "summary": "Auto-captured GET /newsletters",
+        "tags": [
+          "Newsletters"
+        ],
+        "responses": {
+          "200": {
+            "description": "Observed response (no schema captured)"
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ]
+      }
+    },
+    "/_next/data/{token}/pro/all-deals.json": {
+      "get": {
+        "summary": "Auto-captured GET /_next/data/{token}/pro/all-deals.json",
+        "tags": [
+          "_next"
+        ],
+        "parameters": [
+          {
+            "name": "token",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "OAG7NNuCtu78b9ySz279m"
+            },
+            "example": "OAG7NNuCtu78b9ySz279m"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Observed response (no schema captured)"
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ]
+      }
+    },
+    "/_next/data/{token}/local/atlanta.json": {
+      "get": {
+        "summary": "Auto-captured GET /_next/data/{token}/local/atlanta.json",
+        "tags": [
+          "_next"
+        ],
+        "parameters": [
+          {
+            "name": "token",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "OAG7NNuCtu78b9ySz279m"
+            },
+            "example": "OAG7NNuCtu78b9ySz279m"
+          },
+          {
+            "name": "audienceSlug",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "atlanta"
+            },
+            "example": "atlanta"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Observed response (no schema captured)"
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/me": {
+      "get": {
+        "summary": "Auto-captured GET /api/v1/me",
+        "tags": [
+          "Me"
+        ],
+        "responses": {
+          "200": {
+            "description": "HTTP 200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "user": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid",
+                          "example": "13dd278c-b924-4f2d-a472-8a5a01d779a4"
+                        },
+                        "email": {
+                          "type": "string",
+                          "example": ""
+                        },
+                        "firstName": {
+                          "type": "string",
+                          "example": ""
+                        },
+                        "lastName": {
+                          "type": "string",
+                          "example": ""
+                        },
+                        "company": {
+                          "type": "string",
+                          "example": ""
+                        },
+                        "birthDate": {
+                          "type": "string",
+                          "example": ""
+                        },
+                        "dateJoined": {
+                          "type": "string",
+                          "example": "0001-01-01T00:00:00Z"
+                        },
+                        "joinReason": {
+                          "type": "string",
+                          "example": ""
+                        },
+                        "industry": {
+                          "type": "string",
+                          "example": ""
+                        },
+                        "jobTitle": {
+                          "type": "string",
+                          "example": ""
+                        },
+                        "city": {
+                          "type": "string",
+                          "example": ""
+                        },
+                        "state": {
+                          "type": "string",
+                          "example": ""
+                        },
+                        "industryId": {
+                          "type": "integer",
+                          "format": "int32",
+                          "example": 0
+                        },
+                        "username": {
+                          "type": "string",
+                          "example": ""
+                        },
+                        "subscriptions": {
+                          "type": "array",
+                          "items": {}
+                        },
+                        "organizationIds": {
+                          "type": "array",
+                          "items": {}
+                        },
+                        "userFollowedChannelIds": {
+                          "type": "array",
+                          "items": {}
+                        },
+                        "photoId": {
+                          "type": "string",
+                          "example": ""
+                        },
+                        "preferredSubscriptionId": {
+                          "type": "integer",
+                          "format": "int32",
+                          "example": 0
+                        },
+                        "groupIds": {
+                          "type": "array",
+                          "items": {}
+                        },
+                        "displayName": {
+                          "type": "string",
+                          "example": ""
+                        },
+                        "userFollowedAudienceIds": {
+                          "type": "array",
+                          "items": {}
+                        },
+                        "emailName": {
+                          "type": "string",
+                          "example": ""
+                        },
+                        "siteSelectedLocalAudienceIds": {
+                          "type": "array",
+                          "items": {}
+                        },
+                        "optinMediaTrendsMemberDirectory": {
+                          "type": "boolean",
+                          "example": false
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "email",
+                        "firstName",
+                        "lastName",
+                        "company",
+                        "birthDate",
+                        "dateJoined",
+                        "joinReason",
+                        "industry",
+                        "jobTitle",
+                        "city",
+                        "state",
+                        "industryId",
+                        "username",
+                        "subscriptions",
+                        "organizationIds",
+                        "userFollowedChannelIds",
+                        "photoId",
+                        "preferredSubscriptionId",
+                        "groupIds",
+                        "displayName",
+                        "userFollowedAudienceIds",
+                        "emailName",
+                        "siteSelectedLocalAudienceIds",
+                        "optinMediaTrendsMemberDirectory"
+                      ]
+                    },
+                    "experiments": {
+                      "type": "object",
+                      "properties": {
+                        "AB_NAV_SIGNUP_LANGUAGE": {
+                          "type": "string",
+                          "example": "SUBSCRIBE"
+                        },
+                        "ENABLE_ADMIN_WORD_COUNT": {
+                          "type": "string",
+                          "example": "true"
+                        },
+                        "ENABLE_AI_SITE_HEADLINE": {
+                          "type": "string",
+                          "example": "true"
+                        },
+                        "ENABLE_AUDIENCE_FEED_PAGES": {
+                          "type": "string",
+                          "example": "true"
+                        },
+                        "ENABLE_AUTO_TAG": {
+                          "type": "string",
+                          "example": "true"
+                        },
+                        "ENABLE_AXIOS_LIVE_CANNES_2025_PAGE": {
+                          "type": "string",
+                          "example": "true"
+                        },
+                        "ENABLE_CDM_CLONING": {
+                          "type": "string",
+                          "example": "true"
+                        },
+                        "ENABLE_DAVOS2025_PAGE": {
+                          "type": "string",
+                          "example": "true"
+                        },
+                        "ENABLE_EDEN_WEATHER_AUTOMATION": {
+                          "type": "string",
+                          "example": "true"
+                        },
+                        "ENABLE_MAM_EDEN_MODAL": {
+                          "type": "string",
+                          "example": "true"
+                        },
+                        "ENABLE_MAM_POST_MVP": {
+                          "type": "string",
+                          "example": "true"
+                        },
+                        "ENABLE_MARFEEL_TRACKING_FOR_LOCAL_AUDIENCES": {
+                          "type": "string",
+                          "example": "true"
+                        },
+                        "PERMISSION_PRO_B2B_ALERTS_MANAGEMENT": {
+                          "type": "string",
+                          "example": "true"
+                        }
+                      },
+                      "required": [
+                        "AB_NAV_SIGNUP_LANGUAGE",
+                        "ENABLE_ADMIN_WORD_COUNT",
+                        "ENABLE_AI_SITE_HEADLINE",
+                        "ENABLE_AUDIENCE_FEED_PAGES",
+                        "ENABLE_AUTO_TAG",
+                        "ENABLE_AXIOS_LIVE_CANNES_2025_PAGE",
+                        "ENABLE_CDM_CLONING",
+                        "ENABLE_DAVOS2025_PAGE",
+                        "ENABLE_EDEN_WEATHER_AUTOMATION",
+                        "ENABLE_MAM_EDEN_MODAL",
+                        "ENABLE_MAM_POST_MVP",
+                        "ENABLE_MARFEEL_TRACKING_FOR_LOCAL_AUDIENCES",
+                        "PERMISSION_PRO_B2B_ALERTS_MANAGEMENT"
+                      ]
+                    },
+                    "status": {
+                      "type": "integer",
+                      "format": "int32",
+                      "example": 1
+                    },
+                    "siteConfig": {
+                      "type": "object",
+                      "properties": {
+                        "displayRedesignedHomepage": {
+                          "type": "boolean",
+                          "example": true
+                        }
+                      },
+                      "required": [
+                        "displayRedesignedHomepage"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "user",
+                    "experiments",
+                    "status",
+                    "siteConfig"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "csrfToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/audiences": {
+      "get": {
+        "summary": "Auto-captured GET /api/v1/audiences",
+        "tags": [
+          "Audiences"
+        ],
+        "responses": {
+          "200": {
+            "description": "HTTP 200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "audiences": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid",
+                            "example": "4970ae44-6974-43aa-b21b-3858b622de55"
+                          },
+                          "slug": {
+                            "type": "string",
+                            "example": "national"
+                          },
+                          "name": {
+                            "type": "string",
+                            "example": "National"
+                          },
+                          "audienceType": {
+                            "type": "string",
+                            "example": "core"
+                          },
+                          "bundledAudiences": {
+                            "type": "array",
+                            "items": {}
+                          },
+                          "publicStories": {
+                            "type": "boolean",
+                            "example": true
+                          },
+                          "cmsActiveStories": {
+                            "type": "boolean",
+                            "example": true
+                          },
+                          "publicJobs": {
+                            "type": "boolean",
+                            "example": false
+                          },
+                          "cmsActiveJobs": {
+                            "type": "boolean",
+                            "example": false
+                          },
+                          "salaryRequiredJobs": {
+                            "type": "boolean",
+                            "example": false
+                          },
+                          "timezone": {
+                            "type": "string",
+                            "example": "America/New_York"
+                          },
+                          "eventsSellable": {
+                            "type": "boolean",
+                            "example": false
+                          },
+                          "cmsActiveEvents": {
+                            "type": "boolean",
+                            "example": false
+                          },
+                          "defaultPaywallStatus": {
+                            "type": "string",
+                            "example": "hidden"
+                          },
+                          "primaryContributorsIds": {
+                            "type": "array",
+                            "items": {}
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "slug",
+                          "name",
+                          "audienceType",
+                          "bundledAudiences",
+                          "publicStories",
+                          "cmsActiveStories",
+                          "publicJobs",
+                          "cmsActiveJobs",
+                          "salaryRequiredJobs",
+                          "timezone",
+                          "eventsSellable",
+                          "cmsActiveEvents",
+                          "defaultPaywallStatus",
+                          "primaryContributorsIds"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "audiences"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "csrfToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/interests": {
+      "get": {
+        "summary": "Auto-captured GET /api/v1/interests",
+        "tags": [
+          "Interests"
+        ],
+        "parameters": [
+          {
+            "name": "onboarding",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "example": true
+            },
+            "example": "true"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "HTTP 200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "interests": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer",
+                            "format": "int32",
+                            "example": 100
+                          },
+                          "name": {
+                            "type": "string",
+                            "example": "Artificial Intelligence"
+                          },
+                          "icon": {
+                            "type": "string",
+                            "example": "ð§ "
+                          },
+                          "onboarding": {
+                            "type": "boolean",
+                            "example": true
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "icon",
+                          "onboarding"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "interests"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "csrfToken": []
+          }
+        ]
+      }
+    },
+    "/{id}/{id}/{id}/{token}": {
+      "get": {
+        "summary": "Auto-captured GET /{id}/{id}/{id}/{token}",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "example": 2026
+            },
+            "example": "2026"
+          },
+          {
+            "name": "token",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "skyfi-seriesa-satellite-imagery-geoint"
+            },
+            "example": "skyfi-seriesa-satellite-imagery-geoint"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Observed response (no schema captured)"
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ]
+      }
+    },
+    "/pro/climate-deals/{id}/{id}/{id}/{token}": {
+      "get": {
+        "summary": "Auto-captured GET /pro/climate-deals/{id}/{id}/{id}/{token}",
+        "tags": [
+          "Pro"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "example": 2026
+            },
+            "example": "2026"
+          },
+          {
+            "name": "token",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "zeitview-insight-m-acquisition-methane"
+            },
+            "example": "zeitview-insight-m-acquisition-methane"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Observed response (no schema captured)"
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ]
+      }
+    },
+    "/api/render/audiences": {
+      "get": {
+        "summary": "Auto-captured GET /api/render/audiences",
+        "tags": [
+          "Render"
+        ],
+        "responses": {
+          "200": {
+            "description": "HTTP 200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "count": {
+                      "type": "integer",
+                      "format": "int32",
+                      "example": 119
+                    },
+                    "next": {
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "previous": {
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "results": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid",
+                            "example": "9cfba1b0-89fa-4f0a-9607-e9dade9f4ed8"
+                          },
+                          "name": {
+                            "type": "string",
+                            "example": "2028"
+                          },
+                          "slug": {
+                            "type": "string",
+                            "example": "2028"
+                          },
+                          "audience_type": {
+                            "type": "string",
+                            "example": "core"
+                          },
+                          "public_stories": {
+                            "type": "boolean",
+                            "example": false
+                          },
+                          "public_jobs": {
+                            "type": "boolean",
+                            "example": false
+                          },
+                          "events_sellable": {
+                            "type": "boolean",
+                            "example": false
+                          },
+                          "cms_active_events": {
+                            "type": "boolean",
+                            "example": false
+                          },
+                          "cms_active_stories": {
+                            "type": "boolean",
+                            "example": false
+                          },
+                          "subscriptions": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "example": "newsletter_axios2028"
+                                },
+                                "name": {
+                                  "type": "string",
+                                  "example": "Axios 2028"
+                                },
+                                "slug": {
+                                  "type": "string",
+                                  "example": "axios-2028"
+                                },
+                                "branding_image": {
+                                  "type": "string",
+                                  "example": "https://static.axios.com/img/axios-site/newsletters/axios-2028-color-bg.jpg"
+                                },
+                                "branding_image_alt_text": {
+                                  "type": "string",
+                                  "example": "A wooden podium with an American flag on the front."
+                                },
+                                "color_scheme": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "integer",
+                                      "format": "int32",
+                                      "example": 7
+                                    },
+                                    "name": {
+                                      "type": "string",
+                                      "example": "blue"
+                                    },
+                                    "core": {
+                                      "type": "string",
+                                      "example": "#3054A6"
+                                    },
+                                    "shade": {
+                                      "type": "string",
+                                      "example": "#1C3B7A"
+                                    },
+                                    "medium": {
+                                      "type": "string",
+                                      "example": "#FFFFFF"
+                                    },
+                                    "tint": {
+                                      "type": "string",
+                                      "example": "#A1BDE0"
+                                    },
+                                    "light": {
+                                      "type": "string",
+                                      "example": "#E4EFFB"
+                                    },
+                                    "shadow": {
+                                      "type": "string",
+                                      "example": "#3054A633"
+                                    }
+                                  }
+                                },
+                                "description": {
+                                  "type": "string",
+                                  "example": "Go inside the biggest stories shaping the Democrats' quest to win back power and the forces shaping 2028. With Alex Thompson and Holly Otterbein."
+                                },
+                                "pub_schedule": {
+                                  "type": "string",
+                                  "example": "Weekly - Sundays"
+                                },
+                                "subscription_type": {
+                                  "type": "string",
+                                  "example": "newsletter"
+                                },
+                                "category": {
+                                  "type": "string",
+                                  "example": ""
+                                },
+                                "audience": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string",
+                                      "format": "uuid",
+                                      "example": "9cfba1b0-89fa-4f0a-9607-e9dade9f4ed8"
+                                    },
+                                    "name": {
+                                      "type": "string",
+                                      "example": "2028"
+                                    },
+                                    "slug": {
+                                      "type": "string",
+                                      "example": "2028"
+                                    },
+                                    "audience_type": {
+                                      "type": "string",
+                                      "example": "core"
+                                    },
+                                    "timezone": {
+                                      "type": "string",
+                                      "example": "America/New_York"
+                                    },
+                                    "default_paywall_status": {
+                                      "type": "string",
+                                      "example": "hidden"
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "name",
+                                    "slug",
+                                    "audience_type",
+                                    "timezone",
+                                    "default_paywall_status"
+                                  ]
+                                },
+                                "social_image": {
+                                  "nullable": true,
+                                  "type": "string"
+                                },
+                                "social_square": {
+                                  "nullable": true,
+                                  "type": "string"
+                                },
+                                "can_list": {
+                                  "type": "boolean",
+                                  "example": true
+                                },
+                                "can_subscribe": {
+                                  "type": "boolean",
+                                  "example": true
+                                },
+                                "permalink": {
+                                  "type": "string",
+                                  "example": "https://www.axios.com/newsletters/axios-2028/"
+                                },
+                                "primary_contributors": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "username": {
+                                        "type": "string",
+                                        "format": "email",
+                                        "example": "holly.otterbein@axios.com"
+                                      },
+                                      "last_name": {
+                                        "type": "string",
+                                        "example": "Otterbein"
+                                      },
+                                      "first_name": {
+                                        "type": "string",
+                                        "example": "Holly"
+                                      },
+                                      "display_name": {
+                                        "type": "string",
+                                        "example": "Holly Otterbein"
+                                      },
+                                      "id": {
+                                        "type": "string",
+                                        "format": "uuid",
+                                        "example": "8a7f24ec-1d97-41cb-9f1f-c40405bc2da9"
+                                      },
+                                      "bio_line": {
+                                        "type": "string",
+                                        "example": "Holly Otterbein is a senior politics reporter covering Democrats for Axios."
+                                      },
+                                      "photo": {
+                                        "type": "string",
+                                        "example": "https://images.axios.com/-x0JQ7UbS7tK1jyqWzV0oIkWm8c=/1080x1080/smart/2025/09/26/1758919563377.jpg"
+                                      }
+                                    },
+                                    "required": [
+                                      "username",
+                                      "last_name",
+                                      "first_name",
+                                      "display_name",
+                                      "id",
+                                      "bio_line",
+                                      "photo"
+                                    ]
+                                  }
+                                },
+                                "subscription_subtype": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "integer",
+                                      "format": "int32",
+                                      "example": 1
+                                    },
+                                    "name": {
+                                      "type": "string",
+                                      "example": "Standard"
+                                    },
+                                    "slug": {
+                                      "type": "string",
+                                      "example": "standard"
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "name",
+                                    "slug"
+                                  ]
+                                },
+                                "public": {
+                                  "type": "boolean",
+                                  "example": true
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "name",
+                                "slug",
+                                "branding_image",
+                                "branding_image_alt_text",
+                                "color_scheme",
+                                "description",
+                                "pub_schedule",
+                                "subscription_type",
+                                "category",
+                                "audience",
+                                "social_image",
+                                "social_square",
+                                "can_list",
+                                "can_subscribe",
+                                "permalink",
+                                "primary_contributors",
+                                "subscription_subtype",
+                                "public"
+                              ]
+                            }
+                          },
+                          "default_paywall_status": {
+                            "type": "string",
+                            "example": "hidden"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "slug",
+                          "audience_type",
+                          "public_stories",
+                          "public_jobs",
+                          "events_sellable",
+                          "cms_active_events",
+                          "cms_active_stories",
+                          "subscriptions",
+                          "default_paywall_status"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "count",
+                    "next",
+                    "previous",
+                    "results"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "csrfToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/user-licenses": {
+      "get": {
+        "summary": "Auto-captured GET /api/v1/user-licenses",
+        "tags": [
+          "User-licenses"
+        ],
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "example": "13dd278c-b924-4f2d-a472-8a5a01d779a4"
+            },
+            "example": "13dd278c-b924-4f2d-a472-8a5a01d779a4"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "HTTP 200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "licenses": {
+                      "type": "array",
+                      "items": {}
+                    }
+                  },
+                  "required": [
+                    "licenses"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "csrfToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/industries": {
+      "get": {
+        "summary": "Auto-captured GET /api/v1/industries",
+        "tags": [
+          "Industries"
+        ],
+        "parameters": [
+          {
+            "name": "used_by_onboarding",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "example": true
+            },
+            "example": "true"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "HTTP 200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "industries": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer",
+                            "format": "int32",
+                            "example": 60
+                          },
+                          "name": {
+                            "type": "string",
+                            "example": "Agriculture, Forestry, Fishing & Hunting"
+                          },
+                          "usedByJobs": {
+                            "type": "boolean",
+                            "example": false
+                          },
+                          "usedByOnboarding": {
+                            "type": "boolean",
+                            "example": true
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "usedByJobs",
+                          "usedByOnboarding"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "industries"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "csrfToken": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "cookieAuth": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "session"
+      },
+      "csrfToken": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-CSRF-Token",
+        "description": "CSRF protection token"
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Axios-web"
+    },
+    {
+      "name": "Wall-status"
+    },
+    {
+      "name": "Newsletters"
+    },
+    {
+      "name": "Auth"
+    },
+    {
+      "name": "_next"
+    },
+    {
+      "name": "Me"
+    },
+    {
+      "name": "Audiences"
+    },
+    {
+      "name": "Interests"
+    },
+    {
+      "name": "Pro"
+    },
+    {
+      "name": "Render"
+    },
+    {
+      "name": "User-licenses"
+    },
+    {
+      "name": "Industries"
+    }
+  ]
+}

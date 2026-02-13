@@ -196,13 +196,24 @@ public class MainTab extends JPanel implements TrafficRecorder.RecordingStateLis
 
         try {
             String content;
+            String validationSummary = null;
             switch (format) {
-                case "OpenAPI 3.0 (JSON)":
-                    content = new OpenAPIExporter().exportJson(endpoints, baseUrls);
+                case "OpenAPI 3.0 (JSON)": {
+                    OpenAPIExporter exporter = new OpenAPIExporter();
+                    content = exporter.exportJson(endpoints, baseUrls);
+                    if (exporter.getLastValidationResult() != null) {
+                        validationSummary = exporter.getLastValidationResult().toSummary();
+                    }
                     break;
-                case "OpenAPI 3.0 (YAML)":
-                    content = new OpenAPIExporter().exportYaml(endpoints, baseUrls);
+                }
+                case "OpenAPI 3.0 (YAML)": {
+                    OpenAPIExporter exporter = new OpenAPIExporter();
+                    content = exporter.exportYaml(endpoints, baseUrls);
+                    if (exporter.getLastValidationResult() != null) {
+                        validationSummary = exporter.getLastValidationResult().toSummary();
+                    }
                     break;
+                }
                 case "Postman Collection v2.1":
                     content = new PostmanExporter().export(endpoints, baseUrls);
                     break;
@@ -220,8 +231,12 @@ public class MainTab extends JPanel implements TrafficRecorder.RecordingStateLis
             }
 
             String exportedFor = hostFilter != null ? " (host: " + hostFilter + ")" : " (all hosts)";
-            JOptionPane.showMessageDialog(this,
-                    "Exported " + endpoints.size() + " endpoints" + exportedFor + " to:\n" + file.getAbsolutePath(),
+            String message = "Exported " + endpoints.size() + " endpoints" + exportedFor
+                    + " to:\n" + file.getAbsolutePath();
+            if (validationSummary != null && !validationSummary.isEmpty()) {
+                message += "\n\nValidation:\n" + validationSummary;
+            }
+            JOptionPane.showMessageDialog(this, message,
                     "Export Complete", JOptionPane.INFORMATION_MESSAGE);
 
         } catch (IOException ex) {

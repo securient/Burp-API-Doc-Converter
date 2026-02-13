@@ -19,3 +19,5 @@ Thumbs.db
 
 # Misc
 *.log
+
+test-artifacts/

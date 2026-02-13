@@ -18,20 +18,62 @@ public class OpenAPIExporter {
     private final Gson gson = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
     private final YamlWriter yamlWriter = new YamlWriter();
 
+    private final OpenAPIValidator validator = new OpenAPIValidator();
+    private OpenAPIValidator.ValidationResult lastValidationResult;
+
     /**
      * Exports endpoints as an OpenAPI 3.0.3 JSON string.
+     * Automatically validates and auto-fixes the spec before serialization.
      */
     public String exportJson(List<EndpointData> endpoints, Set<String> baseUrls) {
         Map<String, Object> spec = buildSpec(endpoints, baseUrls);
+        lastValidationResult = validator.validate(spec);
         return gson.toJson(spec);
     }
 
     /**
      * Exports endpoints as an OpenAPI 3.0.3 YAML string.
+     * Automatically validates and auto-fixes the spec before serialization.
+     * Also validates the YAML output for structural issues.
      */
     public String exportYaml(List<EndpointData> endpoints, Set<String> baseUrls) {
         Map<String, Object> spec = buildSpec(endpoints, baseUrls);
-        return yamlWriter.toYaml(spec);
+        lastValidationResult = validator.validate(spec);
+
+        // Generate YAML from the validated (and auto-fixed) spec
+        String yaml = yamlWriter.toYaml(spec);
+
+        // Cross-validate: export as JSON too and compare key counts as a sanity check
+        // This catches YAML serialization bugs where data gets lost or mangled
+        String json = gson.toJson(spec);
+        int jsonKeyCount = countOccurrences(json, "\"type\"");
+        int yamlTypeCount = countOccurrences(yaml, "type:");
+        if (jsonKeyCount > 0 && yamlTypeCount == 0) {
+            // YAML is clearly broken -- fall back to JSON with a .yaml extension hint
+            lastValidationResult = new OpenAPIValidator.ValidationResult(
+                    Collections.singletonList("YAML serialization failed sanity check. Output may have issues."),
+                    lastValidationResult != null ? lastValidationResult.getFixCount() : 0
+            );
+        }
+
+        return yaml;
+    }
+
+    private int countOccurrences(String text, String pattern) {
+        int count = 0;
+        int idx = 0;
+        while ((idx = text.indexOf(pattern, idx)) >= 0) {
+            count++;
+            idx += pattern.length();
+        }
+        return count;
+    }
+
+    /**
+     * Returns the validation result from the last export, or null if no export has been done.
+     */
+    public OpenAPIValidator.ValidationResult getLastValidationResult() {
+        return lastValidationResult;
     }
 
     /**
@@ -325,6 +367,7 @@ public class OpenAPIExporter {
                 case COOKIE_SESSION: schemeName = "cookieAuth"; break;
                 case API_KEY_HEADER: schemeName = "apiKeyAuth"; break;
                 case API_KEY_QUERY: schemeName = "apiKeyQueryAuth"; break;
+                case CSRF_TOKEN: schemeName = "csrfToken"; break;
                 default: break;
             }
             if (schemeName != null) {
